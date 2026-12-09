@@ -110,7 +110,7 @@ details{margin-top:20px;font-size:.86rem}summary{cursor:pointer;color:var(--soft
 <div class="wrap">
   <nav class="glass">
     <a class="brand" href="#/">Sushant Singh</a>
-    <div class="links"><a id="homeLink" href="index.html">Portfolio</a><a href="#/">Journal</a></div>
+    <div class="links"><a id="homeLink" href="index.html">Portfolio</a><a href="#/">Journal</a><a id="wallLink" href="index.html#sw-wall">Wall</a></div>
   </nav>
   <main id="app"></main>
   <footer>
@@ -200,8 +200,8 @@ async function gh(path, options = {}){
   if (!res.ok) { const e = new Error({401:'GitHub token is invalid or expired.',403:'GitHub refused. Check the token has Contents: Read and write.',404:'Not found. Check the username, repository, branch and token access.',409:'The file changed on GitHub. Try again.'}[res.status] || 'GitHub error ' + res.status); e.status = res.status; throw e }
   return res;
 }
-async function readRemote(){
-  const url = `/contents/${repoPath('posts.json')}?ref=${encodeURIComponent(session.branch)}`;
+async function readRemote(file = 'posts.json'){
+  const url = `/contents/${repoPath(file)}?ref=${encodeURIComponent(session.branch)}`;
   try {
     const meta = await (await gh(url)).json();
     const content = meta.content ? meta.content : (await (await gh('/git/blobs/' + meta.sha)).json()).content;
@@ -215,15 +215,16 @@ async function readRemote(){
 const putFile = (file, content, message, sha) => gh('/contents/' + repoPath(file), {method:'PUT', body:JSON.stringify({message, content, sha, branch:session.branch})});
 
 /* Apply a change to the newest published list, then save it. */
-async function changePublished(mutate, message){
+async function changeList(file, localKey, mutate, message){
   if (session.mode === 'local') {
-    const list = sortPosts(mutate(store.get(LOCAL, []))); store.set(LOCAL, list); posts = list; return;
+    const list = sortPosts(mutate(store.get(localKey, []))); store.set(localKey, list); return list;
   }
-  const {sha, list} = await readRemote();
+  const {sha, list} = await readRemote(file);
   const next = sortPosts(mutate(list));
-  await putFile('posts.json', b64(new TextEncoder().encode(JSON.stringify(next, null, 2))), message, sha);
-  posts = next;
+  await putFile(file, b64(new TextEncoder().encode(JSON.stringify(next, null, 2))), message, sha);
+  return next;
 }
+const changePublished = async (mutate, message) => { posts = await changeList('posts.json', LOCAL, mutate, message) };
 async function loadPosts(){
   try {
     if (session?.mode === 'github') posts = (await readRemote()).list;
@@ -299,7 +300,7 @@ function setupView(){
     catch (x) { session = null; btn.disabled = false; $('#err').textContent = x.message }
   };
 }
-async function loadChecked(){ posts = session.mode === 'local' ? store.get(LOCAL, []) : (await readRemote()).list; sortPosts(posts) }
+async function loadChecked(){ posts = session.mode === 'local' ? store.get(LOCAL, []) : (await readRemote()).list; sortPosts(posts)}
 
 function loginView(){
   app.innerHTML = `<form class="panel glass" id="login" style="max-width:360px"><h2>Studio</h2><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
@@ -438,6 +439,7 @@ addEventListener('hashchange', () => {
 addEventListener('beforeunload', e => { if (dirty) e.preventDefault() });
 $('#year').textContent = new Date().getFullYear();
 $('#homeLink').href = SITE.portfolioUrl;
+$('#wallLink').href = SITE.portfolioUrl + '#sw-wall';
 loadPosts().then(route);
 </script>
 </body>
