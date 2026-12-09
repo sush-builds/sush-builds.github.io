@@ -897,5 +897,87 @@
       });
     })();
   </script>
+  <!-- ===== VISITOR WALL: paste this whole block in index.html, just above </body> ===== -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+#sw-wall,#sw-wall *{box-sizing:border-box;margin:0;padding:0}
+#sw-wall{position:relative;z-index:2;clear:both;width:100%;flex-shrink:0;align-self:stretch;min-height:100vh;padding:90px 20px;overflow:hidden;color:#1d2b24;font:400 16px/1.6 Inter,system-ui,sans-serif;text-align:left;
+  background:radial-gradient(circle at 88% 8%,rgba(143,174,156,.45),transparent 38%),radial-gradient(circle at 8% 92%,rgba(216,205,180,.65),transparent 40%),#ebeae5}
+#sw-wall .sw-in{max-width:1040px;margin:0 auto;opacity:0;transform:translateY(50px);transition:opacity .7s,transform .7s}
+#sw-wall .sw-in.sw-show{opacity:1;transform:none}
+#sw-wall h2{font:400 clamp(4rem,15vw,10rem)/1.05 Anton,Impact,sans-serif;color:#284237;text-align:center;text-transform:uppercase;letter-spacing:0}
+#sw-wall .sw-script{display:block;position:relative;margin-top:-.34em;text-align:center;font:400 clamp(3rem,9vw,6rem)/1 'Great Vibes',cursive;color:#284237;text-shadow:-2px -2px 0 #ebeae5,2px -2px 0 #ebeae5,-2px 2px 0 #ebeae5,2px 2px 0 #ebeae5}
+#sw-wall form{max-width:460px;margin:36px auto 0;padding:26px;border-radius:22px;border:1px solid #fff;background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(249,248,245,.45));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 22px 44px -20px rgba(30,40,34,.38),inset 0 1px 0 #fff}
+#sw-wall input,#sw-wall textarea{display:block;width:100%;margin-bottom:12px;padding:11px 13px;border:1px solid rgba(40,66,55,.16);border-radius:11px;background:rgba(255,255,255,.7);font:inherit;font-size:.95rem;color:inherit}
+#sw-wall textarea{min-height:90px;resize:vertical}
+#sw-wall [hidden]{display:none}
+#sw-wall button{padding:11px 20px;border:0;border-radius:11px;background:#284237;color:#fff;font:600 .88rem Inter,system-ui,sans-serif;cursor:pointer}
+#sw-wall button:disabled{opacity:.5;cursor:default}
+#sw-wall .sw-msg{display:inline-block;margin-left:12px;font-size:.8rem;color:#5d6962}
+#sw-wall .sw-notes{display:flex;flex-wrap:wrap;justify-content:center;gap:26px;margin-top:52px}
+#sw-wall figure{position:relative;width:230px;max-width:100%;padding:34px 22px 20px;border-radius:8px;border:1px solid #fff;background:rgba(249,248,245,.8);box-shadow:0 18px 30px -18px rgba(30,40,34,.45);transform:rotate(-1.6deg);display:flex;flex-direction:column;justify-content:space-between;gap:18px;overflow-wrap:anywhere}
+#sw-wall figure:nth-child(3n+2){transform:rotate(1.4deg);background:rgba(207,222,212,.75)}
+#sw-wall figure:nth-child(3n){transform:rotate(-.5deg);background:rgba(236,226,201,.8)}
+#sw-wall figure::before{content:"";position:absolute;top:10px;left:50%;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fa08f,#284237 70%);box-shadow:0 4px 5px rgba(30,40,34,.3)}
+#sw-wall figcaption{font-size:.76rem;color:#5d6962}
+@media(prefers-reduced-motion:reduce){#sw-wall .sw-in{opacity:1;transform:none;transition:none}}
+</style>
+
+<section id="sw-wall" aria-label="Visitor wall">
+  <div class="sw-in">
+    <h2>Visitor</h2><span class="sw-script">wall</span>
+    <form>
+      <input name="name" placeholder="Your name" aria-label="Your name" maxlength="30" required>
+      <textarea name="note" placeholder="Leave me a note" aria-label="Your note" maxlength="180" required></textarea>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+      <button>Send note</button><span class="sw-msg" role="status"></span>
+    </form>
+    <div class="sw-notes"></div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var SUPABASE_URL = "https://kxiwroepnvujarymqcyy.supabase.co";   // e.g. "https://abcdefgh.supabase.co"
+  var SUPABASE_KEY = "sb_publishable_EiRpL_PHDWfFMvRlexpy_w_e6MhdR5_";   // the PUBLISHABLE key (sb_publishable_...). Never the secret key.
+
+  var root = document.getElementById('sw-wall'), inner = root.querySelector('.sw-in'),
+      form = root.querySelector('form'), btn = form.querySelector('button'),
+      msg = root.querySelector('.sw-msg'), box = root.querySelector('.sw-notes');
+
+  // slide in when scrolled to
+  if ('IntersectionObserver' in window)
+    new IntersectionObserver(function(e, o){ if (e[0].isIntersecting) { inner.classList.add('sw-show'); o.disconnect() } }, {threshold:0.05}).observe(root);
+  else inner.classList.add('sw-show');
+
+  var ready = SUPABASE_URL && SUPABASE_KEY,
+      api = SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/notes';
+
+  // only notes you have approved come back
+  if (ready)
+    fetch(api + '?select=name,note&approved=is.true&order=created_at.desc&limit=60', {headers:{apikey:SUPABASE_KEY}})
+      .then(function(r){ if (!r.ok) throw 0; return r.json() })
+      .then(function(list){
+        list.forEach(function(n){
+          var f = document.createElement('figure'), q = document.createElement('blockquote'), c = document.createElement('figcaption');
+          q.textContent = n.note; c.textContent = n.name; f.append(q, c); box.append(f);
+        });
+      })
+      .catch(function(){ box.textContent = 'The notes could not load right now.' });
+  else { btn.disabled = true; msg.textContent = 'Opening soon.' }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault(); if (!ready || form.elements._gotcha.value) return;
+    var name = form.elements.name.value.trim(), note = form.elements.note.value.trim();
+    if (!name || !note) { msg.textContent = 'Add your name and a note.'; return }
+    btn.disabled = true; msg.textContent = 'Sending…';
+    fetch(api, {method:'POST', headers:{apikey:SUPABASE_KEY, 'Content-Type':'application/json', Prefer:'return=minimal'}, body:JSON.stringify({name:name, note:note})})
+      .then(function(r){ if (!r.ok) throw 0; form.reset(); msg.textContent = 'Sent. It shows up once I approve it.' })
+      .catch(function(){ msg.textContent = 'Could not send. Try again later.' })
+      .then(function(){ btn.disabled = false });
+  });
+})();
+</script>
+<!-- ===== END VISITOR WALL ===== -->
 </body>
 </html>
