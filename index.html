@@ -897,6 +897,452 @@
       });
     })();
   </script>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Journal · Sushant</title>
+<meta name="description" content="Writing and vlogs by Sushant, from Kathmandu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Great+Vibes&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d2b24;--soft:#5d6962;--accent:#284237;--bg1:#ebeae5;--paper:#f9f8f5;
+  --glass:rgba(249,248,245,.5);--edge:rgba(255,255,255,.9);--line:rgba(40,66,55,.14);
+  --shadow:0 1px 2px rgba(30,40,34,.08),0 22px 44px -20px rgba(30,40,34,.38);
+  --serif:'Anton',Impact,'Arial Narrow',sans-serif;--sans:'Inter',system-ui,sans-serif;--script:'Great Vibes',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);line-height:1.6;min-height:100vh;
+  background:var(--bg1)}
+/* soft light behind the glass */
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(70px);z-index:-1;pointer-events:none}
+body::before{width:46vw;height:46vw;top:-14vw;right:-8vw;background:#8fae9c;opacity:.42}
+body::after{width:38vw;height:38vw;bottom:-14vw;left:-10vw;background:#d8cdb4;opacity:.55}
+a{color:inherit}
+.wrap{width:min(1080px,100% - 32px);margin:0 auto}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.78),var(--glass) 45%,rgba(255,255,255,.34));
+  border:1px solid var(--edge);border-bottom-color:rgba(255,255,255,.4);border-right-color:rgba(255,255,255,.45);
+  border-radius:22px;box-shadow:var(--shadow),inset 0 1px 0 #fff;
+  backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
+
+nav{position:sticky;top:12px;z-index:10;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-radius:16px}
+.brand{font-family:var(--serif);font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+nav .links{display:flex;gap:20px;font-size:.88rem;color:var(--soft)}
+nav .links a{text-decoration:none}nav .links a:hover{color:var(--accent)}
+
+header.hero{padding:44px 0 40px}
+h1{font:400 clamp(2.5rem,6.5vw,4.4rem)/1.05 var(--serif);letter-spacing:-.025em}
+.hero{text-align:center}
+.hero h1{font-size:clamp(4.6rem,21vw,15rem);line-height:1.05;color:var(--accent);text-transform:uppercase;letter-spacing:0}
+.hero .script{display:block;position:relative;font:400 clamp(3.4rem,11vw,8rem)/1 var(--script);color:var(--accent);margin-top:-.34em;text-shadow:-2px -2px 0 var(--bg1),2px -2px 0 var(--bg1),-2px 2px 0 var(--bg1),2px 2px 0 var(--bg1)}
+.hero p{color:var(--accent);font-style:italic;max-width:46ch;margin:18px auto 0}
+
+.tools{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-bottom:24px}
+.seg{display:inline-flex;padding:4px;border-radius:12px;gap:2px}
+.seg button{border:0;background:none;font:500 .86rem var(--sans);color:var(--soft);padding:7px 15px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px -2px rgba(30,40,34,.25)}
+input,textarea,select{font:400 .95rem var(--sans);color:var(--ink);background:rgba(255,255,255,.65);border:1px solid var(--line);border-radius:11px;padding:10px 13px;width:100%}
+.tools input{width:min(260px,100%)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:22px;perspective:1200px}
+.card{display:flex;flex-direction:column;text-decoration:none;overflow:hidden;padding:10px;transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{box-shadow:0 2px 4px rgba(30,40,34,.08),0 30px 50px -20px rgba(30,40,34,.45),inset 0 1px 0 #fff}
+.card .body{padding:16px 12px 12px}
+.card h2{font:400 1.4rem/1.25 var(--serif);margin:6px 0 8px;overflow-wrap:anywhere}
+.card p{font-size:.9rem;color:var(--soft)}
+.meta{font-size:.78rem;color:var(--soft);letter-spacing:.01em}
+.cover{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#35574a,#223a30)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover .letter{position:absolute;inset:0;display:grid;place-items:center;font:400 4rem var(--serif);color:rgba(249,248,245,.35)}
+.play{position:absolute;left:12px;bottom:12px;padding:5px 12px;border-radius:99px;font-size:.76rem;font-weight:600;background:rgba(255,255,255,.75);backdrop-filter:blur(10px)}
+.card.lead{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}
+.card.lead .cover{flex:1.25}.card.lead .body{flex:1;padding:20px}
+.card.lead h2{font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:400}
+@media(max-width:700px){.card.lead{flex-direction:column;align-items:stretch}.card.lead .cover{flex:none}.card.lead .body{padding:12px}}
+.empty{padding:48px 24px;text-align:center;color:var(--soft);grid-column:1/-1}
+
+article{max-width:760px;margin:40px auto 0;padding:clamp(22px,5vw,56px)}
+article h1{font-size:clamp(2rem,5vw,3rem);margin:10px 0 24px;overflow-wrap:anywhere}
+article .cover{aspect-ratio:16/9;margin-bottom:30px}
+article iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin-bottom:30px}
+.prose{font-size:1.05rem;line-height:1.8;overflow-wrap:anywhere}
+.prose>*{margin-bottom:1.15em}
+.prose h2,.prose h3{font-family:var(--serif);font-weight:400;line-height:1.3;margin-top:1.8em}
+.prose img{max-width:100%;border-radius:14px}
+.prose blockquote{border-left:2px solid var(--accent);padding-left:18px;font:italic 400 1.15rem/1.7 var(--sans);color:var(--soft)}
+.prose ul{padding-left:22px}.prose a{color:var(--accent)}
+.back{display:inline-block;font-size:.88rem;color:var(--accent);text-decoration:none;margin-bottom:22px}
+
+footer{align-items:flex-end;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:80px;padding:22px 4px 34px;border-top:1px solid var(--line);font-size:.82rem;color:var(--soft)}
+footer .links{display:flex;gap:16px;flex-wrap:wrap}footer a{text-decoration:none}
+.barcode{width:150px;height:24px;margin-bottom:8px;background:repeating-linear-gradient(90deg,var(--accent) 0 3px,transparent 3px 5px,var(--accent) 5px 6px,transparent 6px 9px,var(--accent) 9px 11px,transparent 11px 12px)}
+footer .admin{opacity:.4}footer .admin:hover,footer .admin:focus{opacity:1}
+
+.panel{max-width:460px;margin:60px auto 0;padding:32px}
+.wide{max-width:820px}
+.panel h1,.panel h2{font:400 1.7rem var(--serif);margin-bottom:6px}
+.panel p{font-size:.88rem;color:var(--soft);margin-bottom:10px}
+label{display:block;font-size:.8rem;font-weight:500;margin:14px 0 5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.btn{font:600 .86rem var(--sans);padding:10px 17px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.7);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 18px -8px var(--accent)}
+.btn.danger{color:#a32a2a}
+.btn:disabled{opacity:.55;cursor:wait}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.item b{font:400 1.08rem var(--serif);display:block;overflow-wrap:anywhere}
+.item .row{margin:0;flex-wrap:nowrap}
+.error{color:#a32a2a!important;min-height:1.2em}
+textarea{min-height:320px;line-height:1.7;resize:vertical}
+details{margin-top:20px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);padding:11px 18px;border-radius:12px;background:#1d2b24;color:#fff;font-size:.86rem;opacity:0;pointer-events:none;transition:.25s;z-index:20;width:max-content;max-width:calc(100% - 32px)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="glass">
+    <a class="brand" href="#/">Sushant Singh</a>
+    <div class="links"><a id="homeLink" href="index.html">Portfolio</a><a href="#/">Journal</a><a id="wallLink" href="index.html#sw-wall">Wall</a></div>
+  </nav>
+  <main id="app"></main>
+  <footer>
+    <div><div class="barcode" aria-hidden="true"></div>© <span id="year"></span> Sushant Singh · Kathmandu</div>
+    <div class="links">
+      <a href="https://www.youtube.com/@wtfvck.sushant" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/sushanttt.singh" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://github.com/sush-builds" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://lifeofsushanttt.blogspot.com" target="_blank" rel="noopener">Old blog</a>
+      <a class="admin" href="#/admin" aria-label="Admin login">Studio</a>
+    </div>
+  </footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+/* ===== Edit these if you like ===== */
+const SITE = {
+  title: "Journal",
+  intro: "Things I write and things I film. Notes on building for the web, music, and days in Kathmandu.",
+  portfolioUrl: "index.html"
+};
+
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const VAULT = 'journal.vault', DRAFTS = 'journal.drafts', LOCAL = 'journal.local';
+let session = null;              // exists only while logged in; never saved
+let posts = [], filter = 'all', query = '', dirty = false, currentHash = location.hash;
+
+const store = {
+  get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } },
+  set(k, v){ localStorage.setItem(k, JSON.stringify(v)) }
+};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => /^(https?:\/\/|uploads\/|data:image\/(jpeg|png|webp|gif);)/i.test(u || '') ? u : '';
+const niceDate = d => { const x = new Date(d + 'T00:00:00'); return isNaN(x) ? '' : x.toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}) };
+const ytId = u => (String(u || '').match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/) || [])[1];
+const sortPosts = a => a.sort((x, y) => String(y.date).localeCompare(String(x.date)));
+let toastTimer;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 4200) }
+
+/* ---------- tiny, safe Markdown (everything is escaped first) ---------- */
+function inline(s){
+  const kept = [], keep = h => '\u0000' + (kept.push(h) - 1) + '\u0000';
+  s = esc(s)
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, a, u) => safeUrl(u) ? keep(`<img src="${u}" alt="${a}">`) : a)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => safeUrl(u) ? keep(`<a href="${u}" target="_blank" rel="noopener">${t}</a>`) : t)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  return s.replace(/\u0000(\d+)\u0000/g, (m, i) => kept[i]);
+}
+const markdown = src => String(src || '').replace(/\r|\u0000/g, '').split(/\n{2,}/).filter(b => b.trim()).map(b => {
+  b = b.trim();
+  if (b.startsWith('## ')) return `<h2>${inline(b.slice(3))}</h2>`;
+  if (b.startsWith('### ')) return `<h3>${inline(b.slice(4))}</h3>`;
+  if (b.startsWith('> ')) return `<blockquote>${inline(b.replace(/^> ?/gm, ''))}</blockquote>`;
+  if (b.startsWith('- ')) return `<ul>${b.split('\n').map(l => `<li>${inline(l.replace(/^- /, ''))}</li>`).join('')}</ul>`;
+  return `<p>${inline(b).replace(/\n/g, '<br>')}</p>`;
+}).join('');
+const excerpt = p => p.summary || String(p.body || '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/^(#{2,3}|>|-) /gm, '').replace(/\*/g, '').replace(/\s+/g, ' ').trim().slice(0, 130);
+
+/* ---------- encryption: your password locks the GitHub token ---------- */
+const b64 = buf => { let s = ''; new Uint8Array(buf).forEach(b => s += String.fromCharCode(b)); return btoa(s) };
+const unb64 = s => Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0));
+async function deriveKey(password, salt){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:600000, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+}
+async function lock(password, data){
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const enc = await crypto.subtle.encrypt({name:'AES-GCM', iv}, await deriveKey(password, salt), new TextEncoder().encode(JSON.stringify(data)));
+  store.set(VAULT, {mode:data.mode, salt:b64(salt), iv:b64(iv), data:b64(enc)});
+}
+async function unlock(password){
+  const v = store.get(VAULT);
+  const dec = await crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(v.iv)}, await deriveKey(password, unb64(v.salt)), unb64(v.data));
+  return JSON.parse(new TextDecoder().decode(dec));
+}
+
+/* ---------- GitHub storage ---------- */
+const repoPath = file => (session.folder ? session.folder + '/' : '') + file;
+async function gh(path, options = {}){
+  const res = await fetch(`https://api.github.com/repos/${session.owner}/${session.repo}${path}`, {
+    ...options, cache:'no-store',
+    headers:{Authorization:'Bearer ' + session.token, Accept:'application/vnd.github+json', ...options.headers}
+  });
+  if (!res.ok) { const e = new Error({401:'GitHub token is invalid or expired.',403:'GitHub refused. Check the token has Contents: Read and write.',404:'Not found. Check the username, repository, branch and token access.',409:'The file changed on GitHub. Try again.'}[res.status] || 'GitHub error ' + res.status); e.status = res.status; throw e }
+  return res;
+}
+async function readRemote(file = 'posts.json'){
+  const url = `/contents/${repoPath(file)}?ref=${encodeURIComponent(session.branch)}`;
+  try {
+    const meta = await (await gh(url)).json();
+    const content = meta.content ? meta.content : (await (await gh('/git/blobs/' + meta.sha)).json()).content;
+    return {sha:meta.sha, list:JSON.parse(new TextDecoder().decode(unb64(content)))};
+  } catch (e) {
+    if (e.status !== 404) throw e;
+    await gh('/branches/' + encodeURIComponent(session.branch)); // makes sure repo and branch are real
+    return {list:[]};
+  }
+}
+const putFile = (file, content, message, sha) => gh('/contents/' + repoPath(file), {method:'PUT', body:JSON.stringify({message, content, sha, branch:session.branch})});
+
+/* Apply a change to the newest published list, then save it. */
+async function changeList(file, localKey, mutate, message){
+  if (session.mode === 'local') {
+    const list = sortPosts(mutate(store.get(localKey, []))); store.set(localKey, list); return list;
+  }
+  const {sha, list} = await readRemote(file);
+  const next = sortPosts(mutate(list));
+  await putFile(file, b64(new TextEncoder().encode(JSON.stringify(next, null, 2))), message, sha);
+  return next;
+}
+const changePublished = async (mutate, message) => { posts = await changeList('posts.json', LOCAL, mutate, message) };
+async function loadPosts(){
+  try {
+    if (session?.mode === 'github') posts = (await readRemote()).list;
+    else if (store.get(VAULT)?.mode === 'local') posts = store.get(LOCAL, []);
+    else { const r = await fetch('posts.json?t=' + Date.now()); posts = r.ok ? await r.json() : [] }
+  } catch (e) { posts = []; if (session) toast(e.message) }
+  if (!Array.isArray(posts)) posts = [];
+  sortPosts(posts);
+}
+
+/* ---------- public pages ---------- */
+function cover(p){
+  const id = ytId(p.video);
+  const img = safeUrl(p.cover) || (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '');
+  return `<div class="cover">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : `<span class="letter">${esc([...(p.title || 'J')][0])}</span>`}${p.type === 'vlog' ? '<span class="play">▶ Vlog</span>' : ''}</div>`;
+}
+const metaLine = p => `${niceDate(p.date)} · ${p.type === 'vlog' ? 'Vlog' : Math.max(1, Math.round(String(p.body || '').split(/\s+/).length / 220)) + ' min read'}`;
+
+function home(){
+  app.innerHTML = `<header class="hero"><h1>Sushant</h1><span class="script">${esc(SITE.title)}</span><p>${esc(SITE.intro)}</p></header>
+  <div class="tools">
+    <div class="seg glass">${[['all','Everything'],['article','Writing'],['vlog','Vlogs']].map(([v,l]) => `<button data-f="${v}" aria-pressed="${filter === v}">${l}</button>`).join('')}</div>
+    <input id="search" type="search" placeholder="Search" aria-label="Search posts" value="${esc(query)}">
+  </div><div class="grid" id="grid"></div>`;
+  app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filter = b.dataset.f; home() });
+  $('#search').oninput = e => { query = e.target.value; grid() };
+  grid();
+}
+function grid(){
+  const q = query.toLowerCase();
+  const list = posts.filter(p => (filter === 'all' || p.type === filter) && [p.title, p.summary, p.body, p.tags].join(' ').toLowerCase().includes(q));
+  $('#grid').innerHTML = list.map((p, i) => `<a class="card glass ${i === 0 && !q ? 'lead' : ''}" href="#/post/${encodeURIComponent(p.id)}">${cover(p)}<div class="body"><div class="meta">${metaLine(p)}</div><h2>${esc(p.title)}</h2><p>${esc(excerpt(p))}</p></div></a>`).join('')
+    || `<div class="empty glass">${posts.length ? 'Nothing matches that.' : 'The first entry is on its way.'}</div>`;
+  // gentle 3D tilt, mouse only
+  if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)
+    document.querySelectorAll('.card').forEach(c => {
+      const k = c.classList.contains('lead') ? 3 : 6;
+      c.onpointermove = e => { const r = c.getBoundingClientRect(); c.style.transform = `rotateX(${(.5 - (e.clientY - r.top) / r.height) * k}deg) rotateY(${((e.clientX - r.left) / r.width - .5) * k}deg) translateY(-3px)` };
+      c.onpointerleave = () => c.style.transform = '';
+    });
+}
+function postView(p){
+  const id = ytId(p.video);
+  return `<article class="glass"><a class="back" href="#/">← All entries</a><div class="meta">${metaLine(p)}${p.tags ? ' · ' + esc(p.tags) : ''}</div><h1>${esc(p.title)}</h1>
+  ${id ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(p.title)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>` : safeUrl(p.cover) ? cover(p) : ''}
+  <div class="prose">${markdown(p.body)}</div></article>`;
+}
+
+/* ---------- studio (admin) ---------- */
+function setupView(){
+  app.innerHTML = `<form class="panel glass" id="setup"><h2>Set up the studio</h2>
+  <p>Done once on each device you post from.</p>
+  <label for="mode">Where should posts be saved?</label>
+  <select id="mode"><option value="github">GitHub (visitors can see them)</option><option value="local">This browser only (to try it out)</option></select>
+  <div id="ghFields">
+    <div class="two"><div><label for="owner">GitHub username</label><input id="owner" value="sush-builds"></div><div><label for="repo">Repository</label><input id="repo" placeholder="sush-builds.github.io"></div></div>
+    <div class="two"><div><label for="branch">Branch</label><input id="branch" value="main"></div><div><label for="folder">Folder of this file</label><input id="folder" placeholder="empty if top level"></div></div>
+    <label for="token">Fine-grained access token</label><input id="token" type="password" autocomplete="off">
+    <p style="margin-top:8px">GitHub → Settings → Developer settings → Fine-grained tokens. Select only this repository, with Contents set to Read and write.</p>
+  </div>
+  <label for="pw">New password (10 characters or more)</label><input id="pw" type="password" autocomplete="new-password" minlength="10" required>
+  <label for="pw2">Repeat password</label><input id="pw2" type="password" autocomplete="new-password" required>
+  <div class="row"><button class="btn primary">Save and enter</button></div><p class="error" id="err"></p></form>`;
+  $('#mode').onchange = e => $('#ghFields').hidden = e.target.value === 'local';
+  $('#setup').onsubmit = async e => {
+    e.preventDefault();
+    const v = id => $('#' + id).value.trim(), btn = e.submitter, pw = $('#pw').value;
+    if (pw !== $('#pw2').value) return $('#err').textContent = 'The passwords do not match.';
+    const data = v('mode') === 'local' ? {mode:'local'} : {mode:'github', owner:v('owner'), repo:v('repo'), branch:v('branch') || 'main', folder:v('folder').replace(/^\/+|\/+$/g, ''), token:v('token')};
+    if (data.mode === 'github' && (!data.owner || !data.repo || !data.token)) return $('#err').textContent = 'Fill in username, repository and token.';
+    btn.disabled = true;
+    try { session = data; await loadChecked(); await lock(pw, data); dashboard() }
+    catch (x) { session = null; btn.disabled = false; $('#err').textContent = x.message }
+  };
+}
+async function loadChecked(){ posts = session.mode === 'local' ? store.get(LOCAL, []) : (await readRemote()).list; sortPosts(posts)}
+
+function loginView(){
+  app.innerHTML = `<form class="panel glass" id="login" style="max-width:360px"><h2>Studio</h2><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+  <div class="row"><button class="btn primary">Unlock</button></div><p class="error" id="err"></p>
+  <details><summary>Forgot the password?</summary><p>Reset this device and set it up again with your token. Published posts stay safe on GitHub.</p><button type="button" class="btn danger" id="reset">Reset this device</button></details></form>`;
+  $('#pw').focus();
+  $('#reset').onclick = () => { if (confirm('Remove the saved login from this device?')) { localStorage.removeItem(VAULT); setupView() } };
+  $('#login').onsubmit = async e => {
+    e.preventDefault(); const btn = e.submitter; btn.disabled = true; $('#err').textContent = '';
+    try { session = await unlock($('#pw').value) }
+    catch { await new Promise(r => setTimeout(r, 900)); btn.disabled = false; return $('#err').textContent = 'Wrong password.' }
+    try { await loadChecked(); dashboard() }
+    catch (x) { session = null; btn.disabled = false; $('#err').textContent = x.message }
+  };
+}
+
+function dashboard(){
+  const drafts = store.get(DRAFTS, []);
+  const row = (p, draft) => `<div class="item"><div><b>${esc(p.title || 'Untitled')}</b><span class="meta">${draft ? 'Draft on this device' : 'Published'} · ${p.type === 'vlog' ? 'Vlog' : 'Writing'} · ${niceDate(p.date)}</span></div>
+    <div class="row"><button class="btn" data-edit="${esc(p.id)}" data-d="${draft ? 1 : ''}">Edit</button><button class="btn danger" data-del="${esc(p.id)}" data-d="${draft ? 1 : ''}">Delete</button></div></div>`;
+  app.innerHTML = `<div class="panel wide glass"><h2>Your entries</h2><p>${session.mode === 'local' ? 'Trial mode: posts stay in this browser only.' : `Publishing to ${esc(session.owner)}/${esc(session.repo)}. Changes go live in a minute or two.`}</p>
+  <div class="row" style="margin-bottom:18px"><button class="btn primary" id="new">New entry</button><button class="btn" id="out">Log out</button></div>
+  ${drafts.map(p => row(p, true)).join('')}${posts.map(p => row(p, false)).join('') }
+  ${drafts.length + posts.length ? '' : '<p>No entries yet.</p>'}
+  <details><summary>Backup and restore</summary><div class="row"><button class="btn" id="export">Download backup</button><label class="btn" style="margin:0">Restore as drafts<input type="file" id="import" accept=".json" hidden></label></div></details></div>`;
+  $('#new').onclick = () => editor({id:Date.now().toString(36), type:'article', date:new Date().toLocaleDateString('en-CA'), title:'', body:''});
+  $('#out').onclick = async () => { session = null; await loadPosts(); location.hash = '#/' };
+  app.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editor({...(b.dataset.d ? drafts : posts).find(p => p.id === b.dataset.edit)}));
+  app.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+    if (!confirm('Delete this entry? This cannot be undone here.')) return;
+    const id = b.dataset.del; b.disabled = true;
+    try {
+      if (b.dataset.d) store.set(DRAFTS, drafts.filter(p => p.id !== id));
+      else await changePublished(l => l.filter(p => p.id !== id), 'Delete journal entry');
+      dashboard(); toast('Deleted.');
+    } catch (x) { b.disabled = false; toast(x.message) }
+  });
+  $('#export').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({published:posts, drafts}, null, 2)], {type:'application/json'}));
+    a.download = 'journal-backup.json'; a.click(); URL.revokeObjectURL(a.href);
+  };
+  $('#import').onchange = async e => {
+    try {
+      const data = JSON.parse(await e.target.files[0].text());
+      const incoming = [...(data.published || []), ...(data.drafts || [])].filter(p => /^[\w-]+$/.test(p.id));
+      const map = new Map([...incoming, ...drafts].map(p => [p.id, p]));
+      store.set(DRAFTS, [...map.values()]); dashboard(); toast('Restored as drafts.');
+    } catch { toast('That is not a journal backup.') }
+  };
+}
+
+function editor(p){
+  const live = posts.some(x => x.id === p.id);
+  app.innerHTML = `<form class="panel wide glass" id="ed"><h2>${p.title ? 'Edit entry' : 'New entry'}</h2>
+  <label for="title">Title</label><input id="title" value="${esc(p.title)}" required>
+  <div class="two"><div><label for="type">Kind</label><select id="type"><option value="article">Writing</option><option value="vlog">Vlog</option></select></div><div><label for="date">Date</label><input id="date" type="date" value="${esc(p.date)}" required></div></div>
+  <div id="videoBox"><label for="video">YouTube link</label><input id="video" type="url" value="${esc(p.video)}" placeholder="https://youtu.be/…"></div>
+  <label for="summary">Short summary (optional)</label><input id="summary" value="${esc(p.summary)}">
+  <label for="tags">Tags (optional)</label><input id="tags" value="${esc(p.tags)}" placeholder="music, travel">
+  <label for="cover">Cover image link, or upload below</label><input id="cover" value="${esc(p.cover)}"><input type="file" id="file" accept="image/*" style="margin-top:7px" aria-label="Upload cover image">
+  <label for="body">Text</label><textarea id="body">${esc(p.body)}</textarea>
+  <p style="margin-top:7px">## Heading · **bold** · *italic* · > quote · - list · [link](https://…) · ![photo](https://…). Leave a blank line between paragraphs.</p>
+  <div class="row"><button class="btn primary" id="publish">${live ? 'Update' : 'Publish'}</button><button type="button" class="btn" id="draft">${live ? 'Unpublish to draft' : 'Save draft'}</button><button type="button" class="btn" id="preview">Preview</button><button type="button" class="btn" id="cancel">Back</button></div>
+  <div id="pv"></div></form>`;
+  $('#type').value = p.type;
+  const showVideo = () => $('#videoBox').hidden = $('#type').value !== 'vlog';
+  $('#type').onchange = showVideo; showVideo();
+  dirty = false; $('#ed').oninput = () => dirty = true;
+  const read = () => {
+    const o = {id:p.id};
+    ['title','type','date','video','summary','tags','cover','body'].forEach(k => o[k] = $('#' + k).value.trim());
+    if (o.type !== 'vlog') o.video = '';
+    return o;
+  };
+  const dropDraft = () => store.set(DRAFTS, store.get(DRAFTS, []).filter(x => x.id !== p.id));
+  const saveDraft = o => store.set(DRAFTS, [o, ...store.get(DRAFTS, []).filter(x => x.id !== o.id)]);
+  const busy = on => app.querySelectorAll('#ed .btn').forEach(b => b.disabled = on);
+
+  $('#file').onchange = async e => {
+    const file = e.target.files[0]; if (!file) return;
+    busy(true);
+    try {
+      // shrink before saving so pages stay fast
+      const bmp = await createImageBitmap(file);
+      const max = session.mode === 'local' ? 900 : 1600, k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas'); c.width = bmp.width * k; c.height = bmp.height * k;
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+      const url = c.toDataURL('image/jpeg', .82);
+      if (session.mode === 'local') $('#cover').value = url;
+      else { const name = `uploads/${Date.now()}.jpg`; await putFile(name, url.split(',')[1], 'Add journal image'); $('#cover').value = name }
+      dirty = true; toast('Image added.');
+    } catch (x) { toast(x.message || 'Could not read that image.') }
+    busy(false);
+  };
+  $('#preview').onclick = () => { $('#pv').innerHTML = postView(read()); $('#pv .back').remove() };
+  $('#cancel').onclick = () => { if (!dirty || confirm('Leave without saving?')) { dirty = false; dashboard() } };
+  $('#draft').onclick = async () => {
+    const o = read(); busy(true);
+    try {
+      saveDraft(o);
+      if (live) await changePublished(l => l.filter(x => x.id !== o.id), 'Unpublish journal entry');
+      dirty = false; dashboard(); toast('Saved as a draft on this device.');
+    } catch (x) { busy(false); toast(x.message) }
+  };
+  $('#ed').onsubmit = async e => {
+    e.preventDefault(); const o = read();
+    if (o.type === 'vlog' && !ytId(o.video)) return toast('Add a valid YouTube link.');
+    busy(true);
+    try {
+      await changePublished(l => [o, ...l.filter(x => x.id !== o.id)], 'Publish: ' + o.title);
+      dropDraft(); dirty = false; dashboard(); toast(session.mode === 'local' ? 'Saved in this browser.' : 'Published. Live in a minute or two.');
+    } catch (x) { busy(false); toast(x.message) }
+  };
+}
+
+/* ---------- routing ---------- */
+function route(){
+  const h = location.hash;
+  if (h.startsWith('#/post/')) {
+    const p = posts.find(x => encodeURIComponent(x.id) === h.slice(7));
+    app.innerHTML = p ? postView(p) : '<div class="panel glass"><p>That entry does not exist.</p><a class="back" href="#/">← All entries</a></div>';
+    document.title = (p ? p.title : SITE.title) + ' · Sushant';
+  } else {
+    document.title = SITE.title + ' · Sushant';
+    if (h === '#/admin') session ? dashboard() : store.get(VAULT) ? loginView() : setupView();
+    else home();
+  }
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', () => {
+  if (location.hash === currentHash) return;
+  if (dirty && !confirm('Leave without saving?')) { location.hash = currentHash; return }
+  dirty = false; currentHash = location.hash; route();
+});
+addEventListener('beforeunload', e => { if (dirty) e.preventDefault() });
+$('#year').textContent = new Date().getFullYear();
+$('#homeLink').href = SITE.portfolioUrl;
+$('#wallLink').href = SITE.portfolioUrl + '#sw-wall';
+loadPosts().then(route);
+</script>
+</body>
+</html>
   <!-- ===== VISITOR WALL: paste this whole block in index.html, just above </body> ===== -->
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
