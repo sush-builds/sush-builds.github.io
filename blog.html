@@ -78,6 +78,11 @@ article iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin-b
 .prose ul{padding-left:22px}.prose a{color:var(--accent)}
 .back{display:inline-block;font-size:.88rem;color:var(--accent);text-decoration:none;margin-bottom:22px}
 
+/* shown inside the main page: no nav, footer or background of its own */
+.embed body{background:transparent;min-height:0}
+.embed body::before,.embed body::after,.embed nav,.embed footer{display:none}
+.embed header.hero{padding-top:0}
+.embed .hero .script{display:none}
 footer{align-items:flex-end;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:80px;padding:22px 4px 34px;border-top:1px solid var(--line);font-size:.82rem;color:var(--soft)}
 footer .links{display:flex;gap:16px;flex-wrap:wrap}footer a{text-decoration:none}
 .barcode{width:150px;height:24px;margin-bottom:8px;background:repeating-linear-gradient(90deg,var(--accent) 0 3px,transparent 3px 5px,var(--accent) 5px 6px,transparent 6px 9px,var(--accent) 9px 11px,transparent 11px 12px)}
@@ -134,6 +139,13 @@ const SITE = {
   portfolioUrl: "index.html"
 };
 
+const EMBED = /[?&]embed=1/.test(location.search);
+if (EMBED) {
+  document.documentElement.classList.add('embed');
+  // tell the main page how tall this page is, so it can show it without an inner scrollbar
+  const tell = () => parent.postMessage({sxBlog:'height', h:document.documentElement.getBoundingClientRect().height}, '*');
+  new ResizeObserver(tell).observe(document.body);
+}
 const $ = s => document.querySelector(s);
 const app = $('#app');
 const VAULT = 'journal.vault', DRAFTS = 'journal.drafts', LOCAL = 'journal.local';
@@ -244,7 +256,7 @@ function cover(p){
 const metaLine = p => `${niceDate(p.date)} · ${p.type === 'vlog' ? 'Vlog' : Math.max(1, Math.round(String(p.body || '').split(/\s+/).length / 220)) + ' min read'}`;
 
 function home(){
-  app.innerHTML = `<header class="hero"><h1>Sushant</h1><span class="script">${esc(SITE.title)}</span><p>${esc(SITE.intro)}</p></header>
+  app.innerHTML = `<header class="hero"><h1>${EMBED ? esc(SITE.title) : "Sushant"}</h1><span class="script">${esc(SITE.title)}</span><p>${esc(SITE.intro)}</p></header>
   <div class="tools">
     <div class="seg glass">${[['all','Everything'],['article','Writing'],['vlog','Vlogs']].map(([v,l]) => `<button data-f="${v}" aria-pressed="${filter === v}">${l}</button>`).join('')}</div>
     <input id="search" type="search" placeholder="Search" aria-label="Search posts" value="${esc(query)}">
@@ -430,6 +442,7 @@ function route(){
     else home();
   }
   scrollTo(0, 0);
+  if (EMBED) parent.postMessage({sxBlog:'top'}, '*');
 }
 addEventListener('hashchange', () => {
   if (location.hash === currentHash) return;
