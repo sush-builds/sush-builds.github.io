@@ -1010,5 +1010,17 @@
 })();
 </script>
 <!-- ===== END VISITOR COUNT ===== -->
+  <!-- ===== FOOTER: paste in index.html as the very last block, just above </body> ===== -->
+<style>
+#sx-foot{position:relative;z-index:2;width:100%;flex-shrink:0;align-self:stretch;padding:30px 20px 40px;background:#ebeae5;border-top:1px solid rgba(40,66,55,.14);text-align:center;color:#5d6962;font:400 .82rem/1.8 Inter,system-ui,sans-serif}
+#sx-foot b{font:400 1.05rem/1 Anton,Impact,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#284237}
+#sx-foot span{display:block}
+</style>
+<footer id="sx-foot">
+  <span>Created by <b>Sushant Singh</b></span>
+  <span>&copy; <span id="sx-year" style="display:inline">2026</span> Sushant Singh. All rights reserved.</span>
+</footer>
+<script>document.getElementById('sx-year').textContent = new Date().getFullYear();</script>
+<!-- ===== END FOOTER ===== -->
 </body>
 </html>
