@@ -979,5 +979,36 @@
 })();
 </script>
 <!-- ===== END VISITOR WALL ===== -->
+  <!-- ===== VISITOR COUNT: paste in index.html near the bottom, above </body> ===== -->
+<style>
+#vc-wrap{position:relative;z-index:2;width:100%;flex-shrink:0;align-self:stretch;padding:0 20px 40px;background:#ebeae5;text-align:center}
+#vc{display:inline-flex;align-items:baseline;gap:10px;padding:10px 20px;border-radius:14px;border:1px solid #fff;background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(249,248,245,.45));box-shadow:0 14px 28px -16px rgba(30,40,34,.4),inset 0 1px 0 #fff;color:#5d6962;font:400 .8rem Inter,system-ui,sans-serif}
+#vc b{font:400 1.5rem/1 Anton,Impact,sans-serif;color:#284237;letter-spacing:.04em}
+</style>
+<div id="vc-wrap" hidden><div id="vc" role="status"><b id="vc-n">0</b> unique visitors</div></div>
+<script>
+(function(){
+  var SUPABASE_URL = "";   // same values as the visitor wall
+  var SUPABASE_KEY = "";   // the PUBLISHABLE key only
+  if (!SUPABASE_URL || !SUPABASE_KEY) return;
+
+  var id = null;
+  try {
+    id = localStorage.getItem('sx-visitor');
+    if (!id) { id = crypto.randomUUID(); localStorage.setItem('sx-visitor', id) }
+  } catch (e) { id = null }                      // blocked storage: show the count, don't add to it
+
+  fetch(SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/rpc/' + (id ? 'register_visit' : 'get_visit_count'), {
+    method:'POST',
+    headers:{apikey:SUPABASE_KEY, 'Content-Type':'application/json'},
+    body:JSON.stringify(id ? {vid:id} : {})
+  }).then(function(r){ if (!r.ok) throw 0; return r.json() })
+    .then(function(n){
+      document.getElementById('vc-n').textContent = Number(n).toLocaleString('en-US');
+      document.getElementById('vc-wrap').hidden = false;
+    }).catch(function(){});
+})();
+</script>
+<!-- ===== END VISITOR COUNT ===== -->
 </body>
 </html>
