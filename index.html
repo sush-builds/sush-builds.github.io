@@ -1001,6 +1001,443 @@
 })();
 </script>
 <!-- ===== END VISITOR WALL ===== -->
+
+  <!-- ================= PROJECTS SECTION (PASTE JUST ABOVE YOUR FOOTER) ================= -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  .ss-projects-section {
+    width: 100%;
+    max-width: 1160px;
+    margin: 64px auto 80px;
+    padding: 0 24px;
+    color: #1b3b2b;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  }
+
+  /* Editorial Header matching "SUSHANT Portfolio" */
+  .ss-proj-header {
+    text-align: center;
+    margin-bottom: 56px;
+    position: relative;
+  }
+
+  .ss-proj-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(27, 59, 43, 0.65);
+    margin-bottom: 6px;
+  }
+
+  .ss-proj-title-wrap {
+    position: relative;
+    display: inline-block;
+    line-height: 0.9;
+  }
+
+  .ss-proj-title {
+    font-family: 'Anton', Impact, sans-serif;
+    font-size: clamp(3.6rem, 9vw, 6.8rem);
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: #1b3b2b;
+    margin: 0;
+  }
+
+  .ss-proj-script {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+    color: #1b3b2b;
+    display: block;
+    margin-top: -18px;
+    letter-spacing: 0.01em;
+  }
+
+  /* 2x2 ID Card Grid */
+  .ss-proj-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 44px 32px;
+    padding-top: 18px;
+  }
+
+  /* Lanyard / ID Card Styling */
+  .ss-id-card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 36px 24px 24px;
+    box-shadow:
+      0 22px 45px rgba(27, 59, 43, 0.11),
+      0 2px 8px rgba(0, 0, 0, 0.04),
+      inset 0 0 0 1px rgba(27, 59, 43, 0.08);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ss-id-card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 30px 60px rgba(27, 59, 43, 0.16),
+      0 4px 12px rgba(0, 0, 0, 0.06),
+      inset 0 0 0 1px rgba(27, 59, 43, 0.14);
+  }
+
+  /* Lanyard Strap + Metal Clip + Punch Slot */
+  .ss-lanyard-strap {
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22px;
+    height: 28px;
+    background: linear-gradient(180deg, rgba(27, 59, 43, 0.25), #1b3b2b);
+    border-radius: 4px 4px 0 0;
+    z-index: 1;
+  }
+
+  .ss-lanyard-clip {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 16px;
+    background: #d4d7d5;
+    border: 1.5px solid #8c928e;
+    border-radius: 3px;
+    z-index: 3;
+  }
+
+  .ss-card-slot {
+    width: 54px;
+    height: 9px;
+    background: #efeee8;
+    border-radius: 999px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.18);
+    margin: 0 auto 14px;
+  }
+
+  /* Circular Forest-Green Stamp Badge (matches "THE GOAT" sticker) */
+  .ss-stamp-badge {
+    position: absolute;
+    top: 22px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #1b3b2b;
+    color: #efeee8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: 'Anton', sans-serif;
+    font-size: 0.68rem;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transform: rotate(12deg);
+    box-shadow: 0 6px 14px rgba(27, 59, 43, 0.25);
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .ss-card-top-label {
+    text-align: center;
+    font-family: 'Anton', sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    color: #1b3b2b;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  /* Live Interactive Website Preview Window */
+  .ss-preview-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0d1117;
+    border: 1px solid rgba(27, 59, 43, 0.14);
+    margin-bottom: 18px;
+  }
+
+  /* Browser Mini Top Bar */
+  .ss-browser-bar {
+    height: 24px;
+    background: #f5f5f2;
+    border-bottom: 1px solid rgba(27, 59, 43, 0.1);
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 5px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .ss-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(27, 59, 43, 0.28);
+  }
+
+  .ss-url-pill {
+    margin-left: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.64rem;
+    color: #1b3b2b;
+    opacity: 0.78;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Scaled Live Iframe Container */
+  .ss-iframe-scaler {
+    position: relative;
+    width: 100%;
+    height: calc(100% - 24px);
+    overflow: hidden;
+    background: #0a0a0a;
+  }
+
+  .ss-iframe-scaler iframe {
+    width: 1280px;
+    height: 800px;
+    border: none;
+    transform-origin: top left;
+    transform: scale(0.36); /* Dynamically adjusted by JS below */
+    pointer-events: auto;
+  }
+
+  /* Hover Launch Pill over Preview */
+  .ss-visit-overlay {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: #1b3b2b;
+    color: #efeee8;
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    z-index: 3;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .ss-visit-overlay:hover {
+    background: #12281d;
+    transform: scale(1.04);
+  }
+
+  /* ID Card Metadata Footer */
+  .ss-card-info {
+    text-align: center;
+  }
+
+  .ss-card-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #111111;
+    margin-bottom: 3px;
+  }
+
+  .ss-card-role {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1b3b2b;
+    margin-bottom: 10px;
+  }
+
+  .ss-card-meta-line {
+    font-size: 0.74rem;
+    color: #5a5f5c;
+    margin-bottom: 4px;
+  }
+
+  .ss-card-meta-line strong {
+    color: #111111;
+    font-weight: 600;
+  }
+
+  .ss-card-bottom-sig {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(27, 59, 43, 0.14);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.2em;
+    color: rgba(27, 59, 43, 0.6);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 820px) {
+    .ss-proj-grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+  }
+</style>
+
+<section id="projects" class="ss-projects-section">
+  <div class="ss-proj-header">
+    <div class="ss-proj-kicker">SUBDOMAIN ARCHIVE // LIVE PREVIEWS</div>
+    <div class="ss-proj-title-wrap">
+      <h2 class="ss-proj-title">PROJECTS</h2>
+      <span class="ss-proj-script">Selected Builds</span>
+    </div>
+  </div>
+
+  <div class="ss-proj-grid">
+    <!-- 1. DRIVE.SUSHANTSINGH.COM.NP -->
+    <article class="ss-id-card">
+      <div class="ss-lanyard-strap"></div>
+      <div class="ss-lanyard-clip"></div>
+      <div class="ss-card-slot"></div>
+      <div class="ss-stamp-badge">R2<br>VAULT</div>
+
+      <div class="ss-card-top-label">PROJECT PASS // 01</div>
+
+      <div class="ss-preview-frame">
+        <div class="ss-browser-bar">
+          <span class="ss-dot"></span><span class="ss-dot"></span><span class="ss-dot"></span>
+          <span class="ss-url-pill">https://drive.sushantsingh.com.np</span>
+        </div>
+        <div class="ss-iframe-scaler">
+          <iframe src="https://drive.sushantsingh.com.np" title="Drive Preview" loading="lazy"></iframe>
+        </div>
+        <a href="https://drive.sushantsingh.com.np" target="_blank" rel="noopener" class="ss-visit-overlay">OPEN LIVE ↗</a>
+      </div>
+
+      <div class="ss-card-info">
+        <div class="ss-card-name">DRIVE.SUSHANTSINGH.COM.NP</div>
+        <div class="ss-card-role">PERSONAL CLOUD STORAGE</div>
+        <div class="ss-card-meta-line">STACK <strong>Cloudflare R2 + Workers + Supabase</strong></div>
+        <div class="ss-card-meta-line">STATUS <strong>LIVE &amp; ENCRYPTED</strong></div>
+        <div class="ss-card-bottom-sig">SUSHANT SINGH // 01-04</div>
+      </div>
+    </article>
+
+    <!-- 2. DROP.SUSHANTSINGH.COM.NP -->
+    <article class="ss-id-card">
+      <div class="ss-lanyard-strap"></div>
+      <div class="ss-lanyard-clip"></div>
+      <div class="ss-card-slot"></div>
+      <div class="ss-stamp-badge">FAST<br>SHARE</div>
+
+      <div class="ss-card-top-label">PROJECT PASS // 02</div>
+
+      <div class="ss-preview-frame">
+        <div class="ss-browser-bar">
+          <span class="ss-dot"></span><span class="ss-dot"></span><span class="ss-dot"></span>
+          <span class="ss-url-pill">https://drop.sushantsingh.com.np</span>
+        </div>
+        <div class="ss-iframe-scaler">
+          <iframe src="https://drop.sushantsingh.com.np" title="Drop Preview" loading="lazy"></iframe>
+        </div>
+        <a href="https://drop.sushantsingh.com.np" target="_blank" rel="noopener" class="ss-visit-overlay">OPEN LIVE ↗</a>
+      </div>
+
+      <div class="ss-card-info">
+        <div class="ss-card-name">DROP.SUSHANTSINGH.COM.NP</div>
+        <div class="ss-card-role">INSTANT CODE-BASED FILE TRANSFER</div>
+        <div class="ss-card-meta-line">STACK <strong>Supabase Storage + Realtime</strong></div>
+        <div class="ss-card-meta-line">STATUS <strong>ACTIVE</strong></div>
+        <div class="ss-card-bottom-sig">SUSHANT SINGH // 02-04</div>
+      </div>
+    </article>
+
+    <!-- 3. PHOTO.SUSHANTSINGH.COM.NP -->
+    <article class="ss-id-card">
+      <div class="ss-lanyard-strap"></div>
+      <div class="ss-lanyard-clip"></div>
+      <div class="ss-card-slot"></div>
+      <div class="ss-stamp-badge">35MM<br>LENS</div>
+
+      <div class="ss-card-top-label">PROJECT PASS // 03</div>
+
+      <div class="ss-preview-frame">
+        <div class="ss-browser-bar">
+          <span class="ss-dot"></span><span class="ss-dot"></span><span class="ss-dot"></span>
+          <span class="ss-url-pill">https://photo.sushantsingh.com.np</span>
+        </div>
+        <div class="ss-iframe-scaler">
+          <iframe src="https://photo.sushantsingh.com.np" title="Photo Gallery Preview" loading="lazy"></iframe>
+        </div>
+        <a href="https://photo.sushantsingh.com.np" target="_blank" rel="noopener" class="ss-visit-overlay">OPEN LIVE ↗</a>
+      </div>
+
+      <div class="ss-card-info">
+        <div class="ss-card-name">PHOTO.SUSHANTSINGH.COM.NP</div>
+        <div class="ss-card-role">VISUAL ARCHIVE &amp; GALLERY</div>
+        <div class="ss-card-meta-line">LOCATION <strong>Kathmandu &amp; Birgunj, Nepal</strong></div>
+        <div class="ss-card-meta-line">STATUS <strong>CURATED</strong></div>
+        <div class="ss-card-bottom-sig">SUSHANT SINGH // 03-04</div>
+      </div>
+    </article>
+
+    <!-- 4. CODER.SUSHANTSINGH.COM.NP -->
+    <article class="ss-id-card">
+      <div class="ss-lanyard-strap"></div>
+      <div class="ss-lanyard-clip"></div>
+      <div class="ss-card-slot"></div>
+      <div class="ss-stamp-badge">DEV<br>LABS</div>
+
+      <div class="ss-card-top-label">PROJECT PASS // 04</div>
+
+      <div class="ss-preview-frame">
+        <div class="ss-browser-bar">
+          <span class="ss-dot"></span><span class="ss-dot"></span><span class="ss-dot"></span>
+          <span class="ss-url-pill">https://coder.sushantsingh.com.np</span>
+        </div>
+        <div class="ss-iframe-scaler">
+          <iframe src="https://sync.sushantsingh.com.np" title="Coder Sandbox Preview" loading="lazy"></iframe>
+        </div>
+        <a href="https://sync.sushantsingh.com.np" target="_blank" rel="noopener" class="ss-visit-overlay">OPEN LIVE ↗</a>
+      </div>
+
+      <div class="ss-card-info">
+        <div class="ss-card-name">SYNC.SUSHANTSINGH.COM.NP</div>
+        <div class="ss-card-role">WATCH PARTY &amp; UTILITIES</div>
+        <div class="ss-card-meta-line">STACK <strong>HTML / CSS / JS + Cloudflare Edge</strong></div>
+        <div class="ss-card-meta-line">STATUS <strong>BUILDING</strong></div>
+        <div class="ss-card-bottom-sig">SUSHANT SINGH // 04-04</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  // Auto-scale each 1280x800 live iframe to fit its ID card preview frame cleanly
+  function scaleProjectPreviews() {
+    document.querySelectorAll('.ss-iframe-scaler').forEach((box) => {
+      const iframe = box.querySelector('iframe');
+      if (!iframe) return;
+      const scale = box.clientWidth / 1280;
+      iframe.style.transform = `scale(${scale})`;
+    });
+  }
+  window.addEventListener('resize', scaleProjectPreviews);
+  window.addEventListener('DOMContentLoaded', scaleProjectPreviews);
+  scaleProjectPreviews();
+</script>
+<!-- ================= END PROJECTS SECTION ================= -->
   <!-- ===== VISITOR COUNT: paste in index.html near the bottom, above </body> ===== -->
 <style>
 #vc-wrap{position:relative;z-index:2;width:100%;flex-shrink:0;align-self:stretch;padding:0 20px 40px;background:#ebeae5;text-align:center}
@@ -1032,6 +1469,7 @@
 })();
 </script>
 <!-- ===== END VISITOR COUNT ===== -->
+  
   <!-- ===== FOOTER: paste in index.html as the very last block, just above </body> ===== -->
 <style>
 #sx-foot{position:relative;z-index:2;width:100%;flex-shrink:0;align-self:stretch;padding:30px 20px 40px;background:#ebeae5;border-top:1px solid rgba(40,66,55,.14);text-align:center;color:#5d6962;font:400 .82rem/1.8 Inter,system-ui,sans-serif}
